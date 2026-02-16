@@ -2,7 +2,6 @@
 
 require 'mkmf'
 
-abort 'libstdc++ is not found.' unless have_library('stdc++')
 abort 'libsentencepiece is not found.' unless have_library('sentencepiece')
 abort 'libsentencepiece_train is not found.' unless have_library('sentencepiece_train')
 
