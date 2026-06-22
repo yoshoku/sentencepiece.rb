@@ -11,8 +11,10 @@ class TestSentencePieceTrainer < Minitest::Test
     sp = SentencePiece::SentencePieceProcessor.new
     sp.load('m.model')
 
-    File.open(filepath, 'r').readlines.map(&:strip).each do |line|
-      assert_equal(line, sp.decode_pieces(sp.encode_as_pieces(line)))
+    File.open(filepath, 'r') do |file|
+      file.readlines.map(&:strip).each do |line|
+        assert_equal(line, sp.decode_pieces(sp.encode_as_pieces(line)))
+      end
     end
   end
 end
