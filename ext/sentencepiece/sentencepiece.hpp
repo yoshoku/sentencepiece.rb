@@ -102,7 +102,7 @@ private:
         rb_raise(rb_eArgError, "expected model_file to be a String");
         return Qnil;
       }
-      absl::Status status = ptr->Load(StringValueCStr(model_file));
+      auto status = ptr->Load(StringValueCStr(model_file));
       if (!status.ok()) {
         rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
         return Qnil;
@@ -115,7 +115,7 @@ private:
 
   static VALUE _sentencepiece_processor_load(VALUE self, VALUE model_path) {
     sentencepiece::SentencePieceProcessor* ptr = get_sentencepiece_processor(self);
-    absl::Status status = ptr->Load(StringValueCStr(model_path));
+    auto status = ptr->Load(StringValueCStr(model_path));
     if (!status.ok()) {
       rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
       return Qfalse;
@@ -152,7 +152,7 @@ private:
     if (RB_TYPE_P(text, T_STRING)) {
       if (strcmp(StringValueCStr(out_type), "str") == 0) {
         std::vector<std::string> pieces;
-        absl::Status status = ptr->Encode(StringValueCStr(text), &pieces);
+        auto status = ptr->Encode(StringValueCStr(text), &pieces);
         if (!status.ok()) {
           rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
           return Qnil;
@@ -162,7 +162,7 @@ private:
         }
       } else {
         std::vector<int> ids;
-        absl::Status status = ptr->Encode(StringValueCStr(text), &ids);
+        auto status = ptr->Encode(StringValueCStr(text), &ids);
         if (!status.ok()) {
           rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
           return Qnil;
@@ -177,7 +177,7 @@ private:
         for (size_t i = 0; i < n_text; i++) {
           VALUE sub_text = rb_ary_entry(text, i);
           std::vector<std::string> pieces;
-          absl::Status status = ptr->Encode(StringValueCStr(sub_text), &pieces);
+          auto status = ptr->Encode(StringValueCStr(sub_text), &pieces);
           if (!status.ok()) {
             rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
             return Qnil;
@@ -192,7 +192,7 @@ private:
         for (size_t i = 0; i < n_text; i++) {
           VALUE sub_text = rb_ary_entry(text, i);
           std::vector<int> ids;
-          absl::Status status = ptr->Encode(StringValueCStr(sub_text), &ids);
+          auto status = ptr->Encode(StringValueCStr(sub_text), &ids);
           if (!status.ok()) {
             rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
             return Qnil;
@@ -422,7 +422,7 @@ private:
           pcs.push_back(StringValueCStr(et));
         }
         std::string text;
-        absl::Status status = ptr->Decode(pcs, &text);
+        auto status = ptr->Decode(pcs, &text);
         if (!status.ok()) {
           rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
           return Qfalse;
@@ -439,7 +439,7 @@ private:
             pcs.push_back(StringValueCStr(et));
           }
           std::string text;
-          absl::Status status = ptr->Decode(pcs, &text);
+          auto status = ptr->Decode(pcs, &text);
           if (!status.ok()) {
             rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
             return Qfalse;
@@ -455,7 +455,7 @@ private:
           pcs.push_back(NUM2INT(et));
         }
         std::string text;
-        absl::Status status = ptr->Decode(pcs, &text);
+        auto status = ptr->Decode(pcs, &text);
         if (!status.ok()) {
           rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
           return Qfalse;
@@ -472,7 +472,7 @@ private:
             pcs.push_back(NUM2INT(et));
           }
           std::string text;
-          absl::Status status = ptr->Decode(pcs, &text);
+          auto status = ptr->Decode(pcs, &text);
           if (!status.ok()) {
             rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
             return Qfalse;
@@ -734,7 +734,7 @@ public:
   SentencePieceTrainerWrapper() {};
   ~SentencePieceTrainerWrapper() {};
 
-  absl::Status Train(absl::string_view args) {
+  auto Train(absl::string_view args) {
     return SentencePieceTrainer::Train(args);
   };
 };
@@ -755,7 +755,7 @@ private:
       return Qnil;
     }
 
-    const absl::Status status = sentencepiece::SentencePieceTrainer::Train(StringValueCStr(args));
+    const auto status = sentencepiece::SentencePieceTrainer::Train(StringValueCStr(args));
     if (!status.ok()) {
       rb_raise(rb_eSentencePieceError, "%s", std::string(status.message()).c_str());
       return Qnil;
