@@ -11,6 +11,7 @@ AllCops:
     - 'tmp/**/*'
     - 'vendor/**/*'
     - 'Steepfile'
+    - 'ext/sentencepiece/dummy.rb'
 
 Gemspec/RequiredRubyVersion:
   Enabled: false
